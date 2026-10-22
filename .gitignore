@@ -10,3 +10,4 @@ porting
 *.sh
 compile_commands.json
 venv
+.direnv
