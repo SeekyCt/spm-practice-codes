@@ -86,6 +86,8 @@ CFLAGS = ' '.join([
     "-Wextra", # Enable even more warnings
     "-Wshadow", # Enable variable shadowing warning
     "-Werror", # Error on warnings
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
 ])
 
 # C++ flags
