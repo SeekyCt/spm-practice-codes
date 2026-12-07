@@ -16,7 +16,7 @@
 #include <wii/mtx.h>
 #include <msl/stdio.h>
 #include <msl/string.h>
-#include <ogc/gx.h>
+#include <wii/gx.h>
 
 #include "mod_ui_base/colours.h"
 #include "mod_ui_base/menuwindow.h"
