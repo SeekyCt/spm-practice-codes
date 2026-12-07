@@ -241,7 +241,7 @@ s32 evt_nandsettings_fail(spm::evtmgr::EvtEntry * entry, bool firstRun)
 {
     if (firstRun)
     {
-        assertf(0, "SPM Practice Codes NAND error %d\n(please report this)",
+        SPM_ASSERT(0, "SPM Practice Codes NAND error %d\n(please report this)",
                 spm::evtmgr_cmd::evtGetValue(entry, entry->pCurData[0]));
     }
     return EVT_RET_BLOCK_WEAK;

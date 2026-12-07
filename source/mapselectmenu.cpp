@@ -260,7 +260,7 @@ static EVT_BEGIN(map_change_effect)
 
     // Hide Mario and play teleport effect
     USER_FUNC(spm::evt_npc::evt_npc_teleport_effect, 0, PTR("mario"))
-    USER_FUNC(spm::evt_mario::evt_mario_flag8_onoff, 1, 1)
+    USER_FUNC(spm::evt_mario::evt_mario_misc_flag_onoff, 1, 1)
 
     // If present, hide Tippi and play teleport effect
     USER_FUNC(spm::evt_guide::evt_guide_check_flag0, 0x80, LW(0))
@@ -289,7 +289,7 @@ static EVT_BEGIN(reappear)
     USER_FUNC(spm::evt_mario::evt_mario_key_off, 0)
 
     // Hide player, Tippi and pixl if present
-    USER_FUNC(spm::evt_mario::evt_mario_flag8_onoff, 1, 1)
+    USER_FUNC(spm::evt_mario::evt_mario_disp_flag_onoff, 1, 1)
     USER_FUNC(spm::evt_guide::evt_guide_check_flag0, 0x80, LW(14))
     IF_EQUAL(LW(14), 0)
         USER_FUNC(spm::evt_guide::evt_guide_flag2_onoff, 1, 1)
@@ -303,7 +303,7 @@ static EVT_BEGIN(reappear)
     USER_FUNC(spm::evt_fade::evt_fade_end_wait, -1)
 
     // Show the player and play teleport effect
-    USER_FUNC(spm::evt_mario::evt_mario_flag8_onoff, 0, 1)
+    USER_FUNC(spm::evt_mario::evt_mario_disp_flag_onoff, 0, 1)
     USER_FUNC(spm::evt_npc::evt_npc_teleport_effect, 1, PTR("mario"))
 
     // If present, show Tippi and play teleport effect
@@ -494,7 +494,7 @@ static EntranceNameList * scanScript(const int * script)
 
                 if (next_cmd == 0xc || next_cmd == 0xd) // if_str_equal, if_str_not_equal
                 {
-                    assert(othersCount < OTHERS_MAX, "Other entrances table too small");
+                    SPM_ASSERT(othersCount < OTHERS_MAX, "Other entrances table too small");
                     
                     char* entrance = reinterpret_cast<char *>(next_script[2]);
 

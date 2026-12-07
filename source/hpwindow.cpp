@@ -309,7 +309,7 @@ void HPWindow::bossDisp()
         {
             spm::npcdrv::NPCTribe * tribe = spm::npcdrv::npcTribes + npc->tribeId;
             spm::item_data::ItemData * card = spm::item_data::itemDataTable + tribe->catchCardItemId;
-            assertf(card != 0, "No catch card for boss tribe %d", npc->tribeId);
+            SPM_ASSERT(card != 0, "No catch card for boss tribe %d", npc->tribeId);
             
             char name[64];
             const char * nameMsg = spm::msgdrv::msgSearch(card->nameMsg);

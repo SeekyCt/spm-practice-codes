@@ -24,7 +24,7 @@ using spm::evtmgr_cmd::evtGetValue;
 using spm::evtmgr_cmd::evtSetValue;
 
 #define NAND_VERIFY_RET(ret) \
-    assertf((ret) >= 0, MOD_VERSION " Unhandled NAND error %d\n(please report this)", (ret))
+    SPM_ASSERT((ret) >= 0, MOD_VERSION " Unhandled NAND error %d\n(please report this)", (ret))
 
 #define NAND_LOG_RESULT(ret) \
     wii::os::OSReport("%s: result %d\n", __FUNCTION__, (ret))

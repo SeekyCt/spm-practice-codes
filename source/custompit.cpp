@@ -85,15 +85,15 @@ static int custom_evt_dan_read_data(EvtEntry * entry, bool isFirstCall)
         int no = 0;
         int i = 0;
         spm::parse::parseTagGet1("<no>", spm::parse::PARSE_VALUE_TYPE_INT, &no);
-        // assertf(144, no >= 0 && no < DUNGEON_MAX, "なんか番号がおかしい [%d]", no);
-        assertf(no >= 0 && no < DUNGEON_MAX, "Dungeon number out of range [%d]", no);
+        // SPM_ASSERT(144, no >= 0 && no < DUNGEON_MAX, "なんか番号がおかしい [%d]", no);
+        SPM_ASSERT(no >= 0 && no < DUNGEON_MAX, "Dungeon number out of range [%d]", no);
 
         // Read item id (chest contents in chest rooms, null & unused elsewhere)
         char itemName[64];
         spm::parse::parseTagGet1("<item>", spm::parse::PARSE_VALUE_TYPE_STRING, itemName);
         s32 itemId = spm::itemdrv::itemTypeNameToId(itemName);
         if (msl::string::strcmp(itemName, "ITEM_ID_NULL") != 0 && msl::string::strcmp(itemName, "NULL") != 0)
-            assertf(itemId != 0, "Invalid item name [%s]", itemName);
+            SPM_ASSERT(itemId != 0, "Invalid item name [%s]", itemName);
         dan_wp->dungeons[no].item = itemId;
 
         // Read map (bitflags for parts of the map to enable and disable in enemy rooms, 0 & unused elsewhere)
@@ -104,10 +104,10 @@ static int custom_evt_dan_read_data(EvtEntry * entry, bool isFirstCall)
         {
             s32 enter, exit;
             spm::parse::parseTagGet1("<enter>", spm::parse::PARSE_VALUE_TYPE_INT, &enter);
-            assertf(1 <= enter && enter <= 32, "Invalid enter door id %d", enter);
+            SPM_ASSERT(1 <= enter && enter <= 32, "Invalid enter door id %d", enter);
             dan_wp->dungeons[no].doors[i].enter = enter;
             spm::parse::parseTagGet1("<exit>", spm::parse::PARSE_VALUE_TYPE_INT, &exit);
-            assertf(1 <= exit && exit <= 32, "Invalid exit door id %d", exit);
+            SPM_ASSERT(1 <= exit && exit <= 32, "Invalid exit door id %d", exit);
             dan_wp->dungeons[no].doors[i].exit = exit;
             spm::parse::parsePopNext();
             i++;

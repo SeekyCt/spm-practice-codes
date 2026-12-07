@@ -147,7 +147,7 @@ static EVT_BEGIN(map_change_effect_pit)
 
     // Hide Mario and play teleport effect
     USER_FUNC(spm::evt_npc::evt_npc_teleport_effect, 0, PTR("mario"))
-    USER_FUNC(spm::evt_mario::evt_mario_flag8_onoff, 1, 1)
+    USER_FUNC(spm::evt_mario::evt_mario_disp_flag_onoff, 1, 1)
 
     // If present, hide Tippi and play teleport effect
     USER_FUNC(spm::evt_guide::evt_guide_check_flag0, 0x80, LW(0))

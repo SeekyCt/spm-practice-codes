@@ -92,29 +92,29 @@ void ScriptVarMenu::setVal(u32 val)
             EVT_SET_GW(mId, val);
             break;
         case GF:
-            assertf(IS_BOOL(val), "ScriptVarMenu::setVal invalid GF 0x%x", val);
+            SPM_ASSERT(IS_BOOL(val), "ScriptVarMenu::setVal invalid GF 0x%x", val);
             if (val)
                 EVT_SET_GF(mId);
             else
                 EVT_CLEAR_GF(mId);
             break;
         case GSW:
-            assertf(IS_BYTE(val) || (mId == 0), "ScriptVarMenu::setVal invalid GSW 0x%x", val);
+            SPM_ASSERT(IS_BYTE(val) || (mId == 0), "ScriptVarMenu::setVal invalid GSW 0x%x", val);
             spm::swdrv::swByteSet(mId, val);
             break;
         case GSWF:
-            assertf(IS_BOOL(val), "ScriptVarMenu::setVal invalid GSWF 0x%x", val);
+            SPM_ASSERT(IS_BOOL(val), "ScriptVarMenu::setVal invalid GSWF 0x%x", val);
             if (val)
                 spm::swdrv::swSet(mId);
             else
                 spm::swdrv::swClear(mId);
             break;
         case LSW:
-            assertf(IS_BYTE(val), "ScriptVarMenu::setVal invalid LSW 0x%x", val);
+            SPM_ASSERT(IS_BYTE(val), "ScriptVarMenu::setVal invalid LSW 0x%x", val);
             spm::swdrv::_swByteSet(mId, val);
             break;
         case LSWF:
-            assertf(IS_BOOL(val), "ScriptVarMenu::setVal invalid LSWF 0x%x", val);
+            SPM_ASSERT(IS_BOOL(val), "ScriptVarMenu::setVal invalid LSWF 0x%x", val);
             if (val)
                 spm::swdrv::_swSet(mId);
             else
