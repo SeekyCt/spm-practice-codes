@@ -81,7 +81,7 @@ void Window::drawString(const char * str, f32 x, f32 y, const wii::gx::GXColor *
 	spm::fontmgr::FontDrawScale(scale);
 
     _colour.a = 0xff; // Alpha doesn't work here, so override it to max
-    spm::fontmgr::FontDrawColor(&_colour);
+    spm::fontmgr::FontDrawColor(_colour);
     
     if (edge)
         spm::fontmgr::FontDrawEdge();
@@ -119,7 +119,7 @@ void Window::drawMessage(const char * str, s32 x, s32 y, const wii::gx::GXColor 
 	spm::fontmgr::FontDrawScale(scale);
 
     _colour.a = 0xff; // Alpha doesn't work here, so override it to max
-    spm::fontmgr::FontDrawColor(&_colour);
+    spm::fontmgr::FontDrawColor(_colour);
     
     if (edge)
         spm::fontmgr::FontDrawEdge();
@@ -153,7 +153,7 @@ void Window::drawBox(u16 GXTexMapID, const wii::gx::GXColor * colour, f32 x, f32
     // is used in GX2 to create an equivalent
     wii::mtx::Mtx34 mtx;
     wii::mtx::PSMTXIdentity(mtx);
-    spm::windowdrv::windowDispGX2_Waku_col(mtx, GXTexMapID, colour, x, y, width, height,
+    spm::windowdrv::windowDispGX2_Waku_col(mtx, GXTexMapID, *colour, x, y, width, height,
                                            curve);
 }
 
@@ -394,7 +394,7 @@ void Window::drawTexture(wii::tpl::TPLHeader * tpl, u32 texId, f32 x, f32 y, f32
     wii::mtx::PSMTXScale(mtx, scale, scale, scale);
     wii::mtx::PSMTXTransApply(mtx, mtx, x + ((width / 2.0f) * scale), y - ((height / 2.0f) * scale), 0.0f);
 
-    spm::gxsub::gxsubDrawTextureMtx(texId, mtx, colour);
+    spm::gxsub::gxsubDrawTextureMtx(texId, mtx, *colour);
 }
 
 void Window::windowDisp(s32 camId, void * param)

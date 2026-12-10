@@ -47,10 +47,10 @@ static wii::gx::GXColor titleColour {0xff, 0x20, 0x20, 0xff};
 
 static void drawTitle(f32 scale)
 {
-    spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y, scale, &titleColour,
+    spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y, scale, titleColour,
                                  "Exception - " MOD_VERSION " - %s Revision %d",
                                  getGameRegion(), getGameRevision());
-    spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y - LINE_HEIGHT, scale, &titleColour,
+    spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y - LINE_HEIGHT, scale, titleColour,
                                  "Last Evt %x - relF %x - mod.rel %x", (u32) lastScript,
                                  (u32) spm::relmgr::relmgr_wp->relFile, (u32) getModRelLoadAddr());
 }
@@ -74,7 +74,7 @@ static void draw(char * msg, f32 yShift, f32 scale)
         
         // Draw line if on screen
         if ((y >= TEXT_BOTTOM) && (y <= TEXT_TOP))
-            spm::romfont::romFontPrintGX(x, y, scale, &colours::white, p);
+            spm::romfont::romFontPrintGX(x, y, scale, colours::white, p);
 
         // Move to next line
         y -= LINE_HEIGHT;

@@ -171,7 +171,7 @@ static s32 getKeyItemId()
 static bool isKeyDropped()
 {
     s32 key = getKeyItemId();
-    return spm::itemdrv::itemCheckForId(key)
+    return spm::itemdrv::itemCheckForType(key)
         || spm::mario_pouch::pouchCheckHaveItem(key);
 }
 
